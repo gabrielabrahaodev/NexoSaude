@@ -263,6 +263,21 @@ describe('matriz reavaliação P0/P1', () => {
     }));
   });
 
+  it('permite bloquear o dia sem paciente apenas na própria clínica', async () => {
+    const path = 'appointments/wholeDayBlock';
+    const date = new Date('2026-12-08T11:30:00Z');
+    const block = {
+      clinicId: A, patientId: '', patientName: 'BLOQUEADO',
+      date, status: 'Bloqueado', procedure: 'Dia Fechado',
+      dentistId: 'ownerA', durationMinutes: 720,
+    };
+    const db = ctx('staffA').firestore();
+    await assertFails(db.doc(path).set({ ...block, patientId: 'BLOCKED_SLOT' }));
+    await assertFails(ctx('staffB').firestore().doc(path).set(block));
+    await assertSucceeds(db.doc(path).set(block));
+    await assertSucceeds(db.doc(path).delete());
+  });
+
   it('P0-2: staff de outra clínica não altera financeiro', async () => {
     const db = ctx('staffB').firestore();
     await assertFails(db.doc('financial/f1').update({ amount: 999 }));
