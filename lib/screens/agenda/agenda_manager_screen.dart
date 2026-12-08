@@ -290,7 +290,8 @@ class _AgendaManagerScreenState extends State<AgendaManagerScreen> {
           newDocRef,
           AppointmentModel(
             id: newDocRef.id,
-            patientId: 'BLOCKED_SLOT',
+            // Bloqueio administrativo não tem vínculo com um paciente.
+            patientId: '',
             patientName: 'BLOQUEADO',
             date: u.start,
             status: 'Bloqueado',
