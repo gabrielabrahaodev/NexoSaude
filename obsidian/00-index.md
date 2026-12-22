@@ -67,7 +67,7 @@ Conhecimento do projeto: cada arquivo cobre **um módulo** (`modules/`), **uma t
 [[agenda-manager]], [[agenda-form]], [[auth-login-rolecheck]], [[care-day]],
 [[clinic-lab]], [[clinic-management]], [[collections]], [[create-patient]],
 [[employee-manager]], [[expenses]], [[financial-report]], [[kpi-dashboard]],
-[[landing-page]], [[assinatura-page]], [[master-screen]], [[main-dashboard]],
+[[landing-page]], [[apresentacao]], [[assinatura-page]], [[master-screen]], [[main-dashboard]],
 [[operations-manager]], [[operations-tabs]], [[ortho-news]], [[patient-list]],
 [[patient-details]], [[patient-tabs]], [[portal-page]], [[psychology-kanban]],
 [[psychology-schedule]], [[public-evaluation]], [[budget-wizard]],

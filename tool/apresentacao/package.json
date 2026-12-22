@@ -1,0 +1,15 @@
+{
+  "name": "nexosaude-tour",
+  "private": true,
+  "scripts": {
+    "assets": "node preparar.cjs",
+    "export": "node exportar.cjs",
+    "test": "node --test tour.test.cjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.2.6",
+    "esbuild": "0.25.11",
+    "playwright-core": "1.56.1",
+    "three": "0.180.0"
+  }
+}

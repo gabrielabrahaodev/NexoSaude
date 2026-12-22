@@ -21,6 +21,8 @@ Tailwind clara (brief do dono): hero com outcome, modalidades reais (sem Fisio �
 
 Porta de entrada + links "Minha assinatura" (rodapé). `deploy.bat` leva `logo` pra raiz e landing vira `index.html`.
 
+O botão **Explorar a clínica em 3D** leva à seção `#tour` antes de Soluções. O iframe carrega [[apresentacao]] sob demanda e permite tela cheia. A demonstração usa dados fictícios e não pede login.
+
 ## Gotchas
 
 > [!warning]

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07141f">
+  <title>NexoSaúde · Tour interativo da clínica</title>
+  <link rel="icon" href="../logo.png">
+  <link rel="stylesheet" href="tour.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="clinica.js"></script>
+  <script defer src="visao.js"></script>
+  <script defer src="tour.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7.2v9.6L12 22l9.2-5.2V7.2L12 2Zm0 20v-9.7m-9-5L12 12.3l9-5M7.5 4.6l9.1 5.1"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h2m4 0h2m-8 3.5h2"/></symbol>
+    <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 18.5h4m-5-9 2.3 2.3L15.5 8"/></symbol>
+    <symbol id="tooth" viewBox="0 0 24 24"><path d="M12 4.1C9.1 4.1 9.6 2.7 7 2.7 3 2.7 2.2 7 3.9 10.4c1.4 2.9 1.1 10.8 4.4 10.8 2.3 0 1.1-7.8 3.7-7.8s1.4 7.8 3.7 7.8c3.3 0 3-7.9 4.4-10.8C21.8 7 21 2.7 17 2.7c-2.6 0-2.1 1.4-5 1.4Z"/><path d="M6.7 7.7q.1-1.5 1.6-1.5"/></symbol>
+    <symbol id="brain" viewBox="0 0 24 24"><path d="M12 5.3a3 3 0 0 0-6-.4Q3.1 6 3.8 9.4c-2.3 1.3-2.1 5 .2 6.2q-.1 4 3.5 4.3c1.3 2.4 4.5 1.7 4.5-.9V5.3a3 3 0 0 1 6-.4q2.9 1.1 2.2 4.5c2.3 1.3 2.1 5-.2 6.2q.1 4-3.5 4.3c-1.3 2.4-4.5 1.7-4.5-.9M6 5q0 2 1.8 2.5M18 5q0 2-1.8 2.5M4 15.6q.2-2 2.5-2.4m13.5 2.4q-.2-2-2.5-2.4M12 10q-3.5.2-3.3 3.3M12 10q3.5.2 3.3 3.3M12 16q-2.2 0-2.4 1.6M12 16q2.2 0 2.4 1.6"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M20.5 10V8a2 2 0 0 0-2-2H5a2 2 0 0 1-.3-4H17v4M3 4v14a2 2 0 0 0 2 2h13.5a2 2 0 0 0 2-2v-2M21.5 10.5h-5a2.5 2.5 0 0 0 0 5h5zM16.7 13h.1"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16m-9 0v-5h4v5M9 7h1m4 0h1m-6 4h1m4 0h1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><rect x="3" y="3" width="7.2" height="7.2" rx="1.7"/><rect x="13.8" y="3" width="7.2" height="7.2" rx="1.7"/><rect x="3" y="13.8" width="7.2" height="7.2" rx="1.7"/><rect x="13.8" y="13.8" width="7.2" height="7.2" rx="1.7"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a2.9 2.9 0 1 1 4.1 2.7Q12 12.3 12 14m0 2.9v.1"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.66c0-1.6 1.66-2.43 3-1.69l12.25 7.4c1.21.7 1.21 2.56 0 3.26L8 21.03c-1.34.74-3-.09-3-1.69Z"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 5v5h5m-5 0a8.5 8.5 0 1 1 .6 6.4"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 6.7C4.5 7.5 2 9.2 2 11.5c0 3 4.5 5.5 10 5.5s10-2.5 10-5.5c0-2.3-2.5-4-6-4.8M9 13.5l3.5 3.5L9 20.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <header>
+      <button class="brand" data-step="0" aria-label="NexoSaúde, voltar à visão geral">
+        <span class="mark"><img src="../logo.png" alt=""></span>
+        <span>Nexo<span>Saúde</span></span>
+      </button>
+      <nav aria-label="Apresentação">
+        <button id="menu" class="pill" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#list"/></svg>Módulos</button>
+        <button id="help" class="circle" aria-label="Como explorar" title="Como explorar" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#question"/></svg></button>
+        <button id="fullscreen" class="circle" aria-label="Tela cheia" title="Tela cheia"><svg aria-hidden="true"><use href="#full"/></svg></button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="copy">
+        <section class="intro">
+          <div class="kicker">Tour interativo</div>
+          <h1>Sua clínica,<br><em>por dentro.</em></h1>
+          <p>Da agenda ao financeiro, explore como o NexoSaúde conecta a rotina de clínicas de odontologia e psicologia.</p>
+          <button class="primary" data-step="1"><svg aria-hidden="true"><use href="#play"/></svg>Iniciar tour</button>
+        </section>
+        <section id="detail" aria-labelledby="title" hidden>
+          <button class="return" data-step="0"><svg aria-hidden="true"><use href="#prev"/></svg>Visão geral</button>
+          <div id="chapter" class="kicker"></div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="summary"></p>
+          <div class="demo" id="example"></div>
+          <div class="demo-note">Simulação com dados fictícios</div>
+        </section>
+      </div>
+
+      <div class="visual">
+        <div class="stage" aria-label="Maquete interativa da clínica" role="group">
+          <div class="orbit" aria-hidden="true"></div>
+          <img class="fallback" alt="">
+          <canvas aria-hidden="true"></canvas>
+          <svg class="lines" aria-hidden="true"></svg>
+          <div class="pins"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <nav class="pager" aria-label="Navegar pelos módulos">
+        <button class="circle" id="back" aria-label="Anterior" title="Anterior (←)"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+        <div id="progress"></div>
+        <button class="circle" id="forward" aria-label="Próximo" title="Próximo (→)"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      </nav>
+      <div class="hint"><svg aria-hidden="true"><use href="#rotate"/></svg><span>Arraste para girar</span><span class="explore">Selecione um ambiente</span></div>
+      <div class="controls" role="group" aria-label="Controles da câmera">
+        <button id="out" aria-label="Afastar" title="Afastar (−)"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+        <button id="in" aria-label="Aproximar" title="Aproximar (+)"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+        <button id="reset" aria-label="Restaurar vista" title="Restaurar vista (R)"><svg aria-hidden="true"><use href="#reset-icon"/></svg></button>
+      </div>
+    </footer>
+  </div>
+  <dialog id="popup" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="close" class="circle" aria-label="Fechar"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div class="sr" role="status" id="feedback"></div>
+  <noscript>Ative o JavaScript no navegador para explorar a clínica.</noscript>
+</body>
+</html>
