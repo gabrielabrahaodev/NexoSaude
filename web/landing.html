@@ -31,6 +31,11 @@
     button,input,select { font:inherit; }
     a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid var(--teal); outline-offset:4px; }
     .wrap { width:min(1160px,calc(100% - 44px)); margin-inline:auto; }
+    #tour { background:#06121e; border-top:1px solid #ffffff20; }
+    #tour iframe { display:block; width:100%; border:0; height:780px; height:clamp(650px, 100svh - 88px, 1000px); }
+    @media (max-width:900px) {
+      #tour iframe { min-height:clamp(840px, 70vw + 490px, 1090px); }
+    }
 
     /* Logotipo sem cartão, fundo, borda ou espaçamento artificial.
        O logo.png deve ficar na mesma pasta deste HTML. */
@@ -169,7 +174,7 @@
           <p class="hero-copy">Agenda, prontuário e financeiro conectados em um só lugar. Uma rotina mais organizada para odontologia, psicologia e operações com várias clínicas.</p>
           <div class="hero-actions mt-8 flex flex-wrap gap-3">
             <a href="#demonstracao" class="btn">Solicitar teste de 7 dias ↗</a>
-            <a href="#solucoes" class="btn btn-outline">Conhecer as soluções ↓</a>
+            <a href="#tour" class="btn btn-outline">Explorar a clínica em 3D ↓</a>
           </div>
           <div class="hero-notes"><span><b>✓</b> Acesso pelo navegador</span><span><b>✓</b> Preço por equipe</span><span><b>✓</b> Teste solicitado com atendimento</span></div>
         </div>
@@ -198,6 +203,10 @@
           <p class="demo-note">Números e compromissos fictícios para demonstração visual. Não são dados reais nem uma captura do sistema.</p>
         </div>
       </div>
+    </section>
+
+    <section id="tour" aria-label="Tour interativo do NexoSaúde">
+      <iframe src="apresentacao/index.html" title="Explore a clínica em 3D e experimente os seis módulos do NexoSaúde" loading="lazy" allowfullscreen></iframe>
     </section>
 
     <!-- SOLUÇÕES -->
