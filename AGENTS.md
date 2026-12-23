@@ -294,3 +294,16 @@ Ao receber tarefas de **planejamento, arquitetura, design de solução ou decis�
 - Ativar War Room **por padrão** em: planejamento, arquitetura, novas features, correções críticas, decisões de trade-off.
 - **Não ativar** em: perguntas rápidas, edições simples, leitura/consulta de código.
 - A pessoa ainda escolhe o **alvo do debate** a cada vez (ex.: "War Room sobre <tema>").
+
+## Política de seleção e escalonamento de modelos
+
+Antes de implementar, classifique a tarefa por complexidade, risco, abrangência e incerteza. Reavalie quando surgirem dependências inesperadas, regressões ou falhas repetidas. Use o modelo disponível mais econômico que mantenha qualidade e segurança.
+
+- **Baixa:** edição localizada, CSS, texto, comandos e scripts simples — GPT-6.2 Sol Instant/Light ou equivalente.
+- **Média:** funcionalidades delimitadas, CRUD, testes e correções com causa conhecida — GPT-6.2 Sol Medium ou equivalente.
+- **Alta:** múltiplos módulos, arquitetura, concorrência, integração ou causa raiz incerta — GPT-6.3 Astra Medium/High ou GPT-6.2 Sol High, conforme disponibilidade.
+- **Crítica:** segurança, autorização, risco de perda de dados, migração irreversível ou inconsistência financeira — GPT-6.3 Astra High/Max ou o modelo de raciocínio mais capaz disponível; revisão independente quando viável.
+
+**Riscos específicos deste projeto:** Dados clínicos/LGPD, isolamento clinicId, Firestore Rules, portal público, migrações e exclusões em cascata são críticos.
+
+Se a tarefa exceder a capacidade razoável do modelo atual, ou após duas tentativas fundamentadas sem resolver a causa, avise antes de prosseguir com alterações arriscadas. Informe: complexidade, motivo concreto, modelo/esforço recomendado e próximo passo. Exemplo: “Complexidade alta: alteração atravessa autenticação e regras de acesso. Recomendo Astra High (ou equivalente) antes de implementar.” Se o modelo atual for suficiente, prossiga sem interrupções desnecessárias. Não presuma saber o modelo ativo se não estiver identificado; não alegue ter trocado de modelo. A troca depende do usuário ou de mecanismo explicitamente autorizado e disponível. Não delegue automaticamente apenas para economizar tokens; evite duplicar contexto. Após escalonamento, preserve diagnóstico, arquivos envolvidos, hipóteses e testes pendentes. Nunca reduza validações, segurança ou exigências de aprovação/deploy existentes para economizar franquia. Os nomes são referências substituíveis por modelos equivalentes disponíveis.
